@@ -1,0 +1,67 @@
+# Automatic Headlight Controller Simulator
+
+
+Board: STM32 Nucleo-C031C6  
+Platform:Wokwi Simulator 
+
+---
+
+## Overview
+
+This project simulates a smart car automatic headlight system using an STM32 microcontroller, LEDs, and a potentiometer.  
+
+- Potentiometer simulates **ambient light levels**.  
+- LEDs turn **ON in low light** and **OFF in bright light**, mimicking real car automatic headlights.  
+- Demonstrates beginner-friendly but realistic **embedded system skills** like ADC, GPIO, and decision-making logic.  
+
+---
+
+## Circuit Diagram
+
+
+
+> LEDs → PA5, PA6  
+> Potentiometer → PA0  
+
+---
+
+## Working
+
+1. Read analog input from potentiometer → simulates ambient light.  
+2. Compare the value to a threshold:  
+   - Low light → LEDs ON  
+   - High light → LEDs OFF  
+3. Optional extensions: PWM for gradual LED brightness, buzzer alerts, or multiple sensors for “automatic high beam” simulation.  
+
+---
+
+## Code
+
+
+
+```cpp
+#define HEADLIGHT1 PA5
+#define HEADLIGHT2 PA6
+#define LIGHT_SENSOR PA0
+
+int threshold = 500; // Adjust to control sensitivity
+
+void setup() {
+  pinMode(HEADLIGHT1, OUTPUT);
+  pinMode(HEADLIGHT2, OUTPUT);
+  pinMode(LIGHT_SENSOR, INPUT);
+}
+
+void loop() {
+  int lightValue = analogRead(LIGHT_SENSOR); // 0-1023
+
+  if(lightValue < threshold) { // It's dark
+    digitalWrite(HEADLIGHT1, HIGH);
+    digitalWrite(HEADLIGHT2, HIGH);
+  } else { // It's bright
+    digitalWrite(HEADLIGHT1, LOW);
+    digitalWrite(HEADLIGHT2, LOW);
+  }
+
+  delay(50);
+}
